@@ -21,6 +21,7 @@ class OverviewPage(BasePage):
         self._ram = MetricCard("Memória RAM")
         self._temp = MetricCard("Temperatura da CPU", show_bar=False)
         self._uptime = MetricCard("Tempo ligado", show_bar=False)
+        self._storage = MetricCard("Armazenamento")
 
         grid = QGridLayout()
         grid.setSpacing(12)
@@ -28,6 +29,7 @@ class OverviewPage(BasePage):
         grid.addWidget(self._ram, 0, 1)
         grid.addWidget(self._temp, 1, 0)
         grid.addWidget(self._uptime, 1, 1)
+        grid.addWidget(self._storage, 2, 0)
         grid.setColumnStretch(0, 1)
         grid.setColumnStretch(1, 1)
         self.content.addLayout(grid)
@@ -59,6 +61,14 @@ class OverviewPage(BasePage):
                 f"{format_bytes(mem.in_use)} de {format_bytes(mem.total)} em uso"
                 f" · disponível: {format_bytes(mem.available)}"
             )
+
+        st = snapshot.storage
+        self._storage.set_percent(st.percent)
+        self._storage.set_detail(
+            f"{format_bytes(st.used)} de {format_bytes(st.total)} em uso"
+            if st.total is not None
+            else "Armazenamento " + UNAVAILABLE.lower()
+        )
 
         self._temp.set_value(format_temperature(cpu.temperature_c))
         self._temp.set_detail(
