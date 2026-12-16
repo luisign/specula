@@ -24,8 +24,6 @@ class MemorySnapshot:
 
 @dataclass(frozen=True)
 class SystemInfo:
-    """Informações estáticas, coletadas uma vez na inicialização."""
-
     distro: str | None = None
     kernel: str | None = None
     architecture: str | None = None
@@ -37,8 +35,6 @@ class SystemInfo:
 
 @dataclass(frozen=True)
 class Snapshot:
-    """Uma leitura completa das métricas dinâmicas."""
-
     timestamp: float
     cpu: CpuSnapshot
     memory: MemorySnapshot
