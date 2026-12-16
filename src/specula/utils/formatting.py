@@ -32,6 +32,12 @@ def format_bytes(value: int | float | None, decimals: int = 1) -> str:
         return f"{int(size)} B"
     return f"{format_number(size, decimals)} {unit}"
 
+def format_rate(bytes_per_second: float | None, decimals: int = 1) -> str:
+    if bytes_per_second is None or bytes_per_second < 0:
+        return UNAVAILABLE
+    return f"{format_bytes(bytes_per_second, decimals)}/s"
+
+
 def format_frequency(mhz: float | None) -> str:
     if mhz is None or mhz <= 0:
         return UNAVAILABLE
