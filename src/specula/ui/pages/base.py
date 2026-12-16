@@ -23,5 +23,7 @@ class BasePage(QScrollArea):
         self.content.addWidget(make_label(title.upper(), "section"))
 
     def on_snapshot(self, snapshot: Snapshot) -> None:
-
+        pass
+    
     def on_system_info(self, info: SystemInfo) -> None:
+        pass
