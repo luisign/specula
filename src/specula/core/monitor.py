@@ -1,8 +1,14 @@
 from __future__ import annotations
 import time
 from PySide6.QtCore import QObject, QThread, QTimer, Signal, Slot
-from specula.collectors import cpu, memory, system
-from specula.core.models import CpuSnapshot, MemorySnapshot, Snapshot, SystemInfo
+from specula.collectors import cpu, memory, storage, system
+from specula.core.models import (
+    CpuSnapshot,
+    MemorySnapshot,
+    Snapshot,
+    StorageSnapshot,
+    SystemInfo,
+)
 from specula.utils.safe import call_or
 
 class _Worker(QObject):
@@ -13,6 +19,7 @@ class _Worker(QObject):
     @Slot()
     def prepare(self) -> None:
         cpu.prime()
+        storage.prime()
         self.system_info_ready.emit(call_or(system.collect_info, SystemInfo()))
 
     @Slot()
@@ -23,6 +30,7 @@ class _Worker(QObject):
                 cpu=call_or(cpu.collect, CpuSnapshot()),
                 memory=call_or(memory.collect, MemorySnapshot()),
                 uptime_seconds=call_or(system.uptime_seconds, None),
+                storage=call_or(storage.collect, StorageSnapshot()),
             )
         )
 
