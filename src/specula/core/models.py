@@ -1,5 +1,5 @@
 from __future__ import annotations
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 @dataclass(frozen=True)
 class CpuSnapshot:
@@ -23,6 +23,28 @@ class MemorySnapshot:
     swap_percent: float | None = None
 
 @dataclass(frozen=True)
+class PartitionInfo:
+    mountpoint: str
+    device: str | None = None
+    fstype: str | None = None
+    total: int | None = None
+    used: int | None = None
+    free: int | None = None
+    percent: float | None = None
+
+
+@dataclass(frozen=True)
+class StorageSnapshot:
+    partitions: tuple[PartitionInfo, ...] | None = None
+    total: int | None = None
+    used: int | None = None
+    free: int | None = None
+    percent: float | None = None
+    read_bytes_per_s: float | None = None
+    write_bytes_per_s: float | None = None
+
+
+@dataclass(frozen=True)
 class SystemInfo:
     distro: str | None = None
     kernel: str | None = None
@@ -39,3 +61,4 @@ class Snapshot:
     cpu: CpuSnapshot
     memory: MemorySnapshot
     uptime_seconds: float | None
+    storage: StorageSnapshot = field(default_factory=StorageSnapshot)
